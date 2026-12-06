@@ -1,13 +1,24 @@
 from search import search_prompt
 
 def main():
-    chain = search_prompt()
+    print("Faça sua pergunta (digite 'sair' para encerrar):")
 
-    if not chain:
-        print("Não foi possível iniciar o chat. Verifique os erros de inicialização.")
-        return
-    
-    pass
+    while True:
+        try:
+            question = input("PERGUNTA: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return
+
+        if question.lower() == "sair":
+            return
+
+        if not question:
+            continue
+
+        answer = search_prompt(question)
+        print(f"RESPOSTA: {answer}")
+
 
 if __name__ == "__main__":
     main()
